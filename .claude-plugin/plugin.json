@@ -1,0 +1,11 @@
+{
+  "name": "repo-sanitize",
+  "description": "Unblock AI coding agents on repos with legacy offensive-security code by triaging and reversibly archiving the genuinely offensive modules (never deleting). Triages true offensive capability vs false positives.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Hayden Bruinsma"
+  },
+  "homepage": "https://github.com/anombyte93/repo-sanitize",
+  "repository": "https://github.com/anombyte93/repo-sanitize",
+  "license": "MIT"
+}

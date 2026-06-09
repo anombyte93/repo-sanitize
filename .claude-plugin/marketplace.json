@@ -1,0 +1,16 @@
+{
+  "name": "repo-sanitize",
+  "owner": {
+    "name": "Hayden Bruinsma",
+    "url": "https://github.com/anombyte93"
+  },
+  "plugins": [
+    {
+      "name": "repo-sanitize",
+      "source": "./",
+      "description": "Triage and reversibly archive AI-content-blocking offensive-security tooling from a repo. Capability-based, non-destructive.",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}
