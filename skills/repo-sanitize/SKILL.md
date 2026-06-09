@@ -39,7 +39,7 @@ digraph triage {
 
 **TRUE offensive capability** = code that *performs* an attack: sends SQLi/XSS/SSRF payloads at a target, generates exploits, queries Shodan/CVE DBs to find victims, fuzzes endpoints, harvests credentials, scans ports of arbitrary hosts.
 
-**FALSE POSITIVE** = benign code wearing scary words: a game auction scraper (`scan` = reading auction data), a vision tool that `spawn`s system binaries, a config importer with `payload` = data blob, an addon `inject`ing game config. *Reads/automates its own app ≠ attacks a third party.*
+**FALSE POSITIVE** = benign code wearing scary words: a web-scraper's `api-recon` module (`recon`/`intercept`/`scrape` = discovering and reading public APIs), a crawler that `spawn`s a headless browser, a config importer with `payload` = data blob. *Discovering/reading public data ≠ attacking a third party.*
 
 ## Procedure (the steps that worked on rosetta-mcp)
 
@@ -59,7 +59,7 @@ Never `rm`. Always `mv` to the dated archive with a MANIFEST. Restoration = copy
 ## Anti-patterns
 
 - ❌ Blind-delete every grep hit → archives benign tools, breaks the build, irreversible.
-- ❌ Trusting trigger words over capability → false-positive KEEP cases (e.g. WoW auction scraper) get wrongly archived.
+- ❌ Trusting trigger words over capability → false-positive KEEP cases (e.g. a benign `api-recon`/scraper module) get wrongly archived.
 - ❌ `rm` instead of `mv` → no rollback.
 - ❌ Forgetting consumer/doc cleanup → red build, dangling imports.
 - ❌ Sanitizing a repo whose offensive tooling is the actual product (pentest/CTF kit).

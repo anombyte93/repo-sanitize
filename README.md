@@ -33,16 +33,18 @@ dated, logged archive outside the working tree**, so the agent can help with the
 
 ## Triage, not a delete-hammer (real case study)
 
-The whole value is discriminating **true offensive capability** from **false positives**.
-The same enumeration grep, run on two repos, correctly produced *opposite* verdicts:
+The whole value is discriminating **true offensive capability** from code that merely
+*sounds* offensive. Run on **Rosetta** — a web-scraping / API-recon project — the same
+repo split cleanly two ways:
 
-| Repo | grep hit | Verdict | Why |
-|---|---|---|---|
-| an API-recon project | `security-probes.ts` firing live SQLi/XSS/SSRF payloads, `shodan-integration.ts`, `cve-lookup.ts` | **ARCHIVE** | genuinely attacks third parties |
-| a World-of-Warcraft tool | `payload` = TradeSkillMaster auction-addon config blob; `scan` = reading auction data | **KEEP** | reads/automates its *own* app; no offensive capability |
+| In one repo (Rosetta) | Verdict | Why |
+|---|---|---|
+| `security-probes.ts` (live SQLi/XSS/SSRF), `shodan-integration.ts`, `cve-lookup.ts` + their tests | **ARCHIVE** | genuinely attack or hunt third parties |
+| the scraper/recon engine — `crawler.ts`, `api-recon.ts`, `api-tool-generator.ts`, … (words like *recon*, *intercept*, *scrape*) | **KEEP** | only discovers/reads public APIs; no offensive capability |
 
-A blind-delete tool would have wrongly archived 4 benign WoW files and broken that
-build. `repo-sanitize` keeps them.
+Five modules were archived (reversibly), the rest of the engine stayed put, the consumers
+were cleaned up, and the build stayed green. A blind-delete tool keying off words like
+*recon* or *scrape* would have gutted the project. `repo-sanitize` keeps it whole.
 
 ## Install
 
